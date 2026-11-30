@@ -157,3 +157,32 @@ which suggests that longer training could still tighten the boxes.
 | ![Sample 1](assets/samples/plate_sample_1.png) | ![Sample 2](assets/samples/plate_sample_2.png) | ![Sample 3](assets/samples/plate_sample_3.png) |
 
 A full analysis with the per-epoch table is in [docs/RESULTS.md](docs/RESULTS.md).
+
+## 5. Discussion and Limitations
+
+These results should be read with the following points in mind:
+
+1. **Label granularity.** Part 2 of LPDB-A is annotated at word, letter and digit level. Mapping all 102 classes
+   to one `license_plate` class means most training boxes (about 5.3 per image) are *text regions inside a
+   plate*, not whole plates. The model therefore learns "plate text region" as well as "plate", and the very
+   high mAP@50 partly reflects these easy, high-contrast regions on cropped plates.
+2. **Validation-only evaluation.** Reported metrics come from the validation split, which was also used to pick
+   the best epoch. The 460-image test split was created but not evaluated in the notebook.
+   `src/train.py` now runs a test-split evaluation automatically.
+3. **Reproducibility.** The notebook split used `random.shuffle` without a seed. `src/prepare_dataset.py`
+   uses a fixed seed (42), so its split differs from the original run but is repeatable.
+4. **Possible leakage.** Part 2 includes plates cropped from part 1 images, so the same physical plate can appear
+   in both train and validation.
+5. **Strict-IoU localisation.** mAP@50-95 (0.645) is much lower than mAP@50 (0.992): boxes are found but are not
+   always tight, which matters for the OCR stage.
+6. **OCR not evaluated.** Tesseract (`ben+eng`) was installed and run on sample plates, but recognition accuracy
+   was not measured.
+
+## 6. Future Work
+
+- Train a **plate-only** detector on part 1 (`--plates-only`) and compare it with the merged-label model
+- Report metrics on the **held-out test split** and with **grouped splits** that keep each plate in one split
+- Start from **COCO-pretrained** `yolov9c.pt` and compare with training from scratch
+- Add a **second-stage recogniser** using part 2's 102 classes or a transformer OCR, and report character / plate accuracy
+- Test robustness on **night, rain, blur and low-resolution** images
+- Export to **ONNX / TensorRT** and build a real-time demo with **Streamlit** or **Flask**
