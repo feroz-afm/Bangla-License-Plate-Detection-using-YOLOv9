@@ -114,3 +114,46 @@ flowchart LR
 | Training time | 2.5 hours |
 
 The complete configuration is in [results/training_config.yaml](results/training_config.yaml).
+
+## 4. Results
+
+Metrics of the best checkpoint (epoch 46) on the validation split:
+
+| Metric | Value |
+|---|---:|
+| Precision | **0.980** |
+| Recall | **0.976** |
+| F1 | **0.978** (best 0.98 at confidence 0.45) |
+| mAP@50 | **0.992** |
+| mAP@50-95 | **0.645** |
+| Inference speed (T4) | 12.7 ms / image (~69 FPS end-to-end) |
+
+**Confusion matrix:** 4,777 true positives, 64 false negatives and 142 false positives, so 98.7 % of the
+ground-truth boxes are detected.
+
+### Learning curves
+
+<p align="center"><img src="assets/graphs/epoch_metrics.png" alt="Validation precision, recall and mAP per epoch"></p>
+
+mAP@50 crosses 0.95 by epoch 8 and saturates near 0.99; mAP@50-95 keeps rising slowly until the end,
+which suggests that longer training could still tighten the boxes.
+
+<p align="center"><img src="assets/graphs/results.png" alt="Ultralytics training summary"></p>
+
+### Evaluation curves
+
+| Precision–Recall | F1–Confidence |
+|---|---|
+| ![PR curve](assets/graphs/pr_curve.png) | ![F1 curve](assets/graphs/f1_curve.png) |
+| **Precision–Confidence** | **Recall–Confidence** |
+| ![Precision curve](assets/graphs/precision_curve.png) | ![Recall curve](assets/graphs/recall_curve.png) |
+| **Confusion matrix** | **Normalised confusion matrix** |
+| ![Confusion matrix](assets/graphs/confusion_matrix.png) | ![Normalised confusion matrix](assets/graphs/confusion_matrix_normalized.png) |
+
+### Sample plates from the dataset
+
+| | | |
+|---|---|---|
+| ![Sample 1](assets/samples/plate_sample_1.png) | ![Sample 2](assets/samples/plate_sample_2.png) | ![Sample 3](assets/samples/plate_sample_3.png) |
+
+A full analysis with the per-epoch table is in [docs/RESULTS.md](docs/RESULTS.md).
