@@ -68,3 +68,49 @@ YOLOv9 introduces **Programmable Gradient Information (PGI)**, an auxiliary reve
 gradients reliable through deep networks, and the **GELAN** backbone for better accuracy per parameter.
 Both make it attractive for training from scratch on a small domain-specific dataset.
 See [docs/MODEL.md](docs/MODEL.md) for details.
+
+## 2. Dataset
+
+[Bangla LPDB-A](https://zenodo.org/records/4718238) has two parts: **(1)** full vehicle images with one box per
+plate, and **(2)** cropped plates annotated at word, letter and digit level (102 classes). Both parts were
+merged and all labels were mapped to a single class, `license_plate`.
+
+| Split | Images | Boxes |
+|---|---:|---:|
+| Train (70 %) | 3,214 | 17,069 |
+| Validation (20 %) | 918 | 4,841 |
+| Test (10 %) | 460 | 2,264 |
+| **Total** | **4,592** | **24,174** |
+
+<p align="center"><img src="assets/graphs/dataset_split.png" width="760" alt="Images and boxes per split"></p>
+
+More details, including an important note on what the merged labels contain: [docs/DATASET.md](docs/DATASET.md).
+
+## 3. Methodology
+
+```mermaid
+flowchart LR
+    A[Bangla LPDB-A<br/>part 1 + part 2] --> B[Merge &amp;<br/>rename files]
+    B --> C[Random split<br/>70 / 20 / 10]
+    C --> D[Relabel to class 0<br/>validate boxes]
+    D --> E[Train YOLOv9-C<br/>50 epochs, 640 px]
+    E --> F[Validate &amp;<br/>select best.pt]
+    F --> G[Detect plates<br/>crop regions]
+    G -.-> H[OCR<br/>future work]
+```
+
+### Training setup
+
+| Setting | Value |
+|---|---|
+| Framework | Ultralytics 8.4.58, PyTorch 2.12, Python 3.12 |
+| Hardware | Kaggle, NVIDIA Tesla T4 (15 GB) |
+| Model | `yolov9c.yaml`, from scratch |
+| Epochs / image size / batch | 50 / 640 / 16 |
+| Optimiser | AdamW, lr 0.002, momentum 0.9, weight decay 0.0005, 3 warm-up epochs |
+| Augmentation | Mosaic (off for the last 10 epochs), horizontal flip 0.5, HSV jitter, translate 0.1, scale 0.5, RandAugment, random erasing 0.4 |
+| Mixed precision | AMP enabled |
+| Loss | CIoU box loss + BCE class loss + Distribution Focal Loss |
+| Training time | 2.5 hours |
+
+The complete configuration is in [results/training_config.yaml](results/training_config.yaml).
