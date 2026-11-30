@@ -1,0 +1,9 @@
+# YOLOv9 dataset config for Bangla license plate detection
+# Create the dataset first:  python src/prepare_dataset.py --src "<path to Bangla LPDB - A>" --out data/LPDB_split
+path: data/LPDB_split     # relative to the repo root (run commands from there); on Kaggle: /kaggle/working/LPDB_split
+train: images/train
+val: images/val
+test: images/test
+nc: 1
+names:
+  - license_plate

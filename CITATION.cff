@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Bangla License Plate Detection using YOLOv9"
+authors:
+  - family-names: Ahmed
+    given-names: Md Feroz
+type: software
+license: MIT
+repository-code: "https://github.com/feroz-afm/Bangla-License-Plate-Detection-using-YOLOv9"
+keywords:
+  - YOLOv9
+  - license plate detection
+  - Bangla
+  - object detection
+  - computer vision
+references:
+  - type: conference-paper
+    title: "YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information"
+    authors:
+      - family-names: Wang
+        given-names: Chien-Yao
+      - family-names: Yeh
+        given-names: I-Hau
+      - family-names: Liao
+        given-names: Hong-Yuan Mark
+    year: 2024
+    collection-title: "European Conference on Computer Vision (ECCV)"
+  - type: conference-paper
+    title: "License Plate Detection and Recognition System for All Types of Bangladeshi Vehicles Using Multi-step Deep Learning Model"
+    authors:
+      - family-names: Shomee
+        given-names: Homaira Huda
+      - family-names: Sams
+        given-names: A.
+    year: 2021
+    collection-title: "International Conference on Digital Image Computing: Techniques and Applications (DICTA)"
+    doi: "10.1109/DICTA52665.2021.9647284"
