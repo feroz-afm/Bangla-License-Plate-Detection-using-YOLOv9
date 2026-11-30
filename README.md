@@ -90,11 +90,11 @@ More details, including an important note on what the merged labels contain: [do
 
 ```mermaid
 flowchart LR
-    A[Bangla LPDB-A<br/>part 1 + part 2] --> B[Merge &amp;<br/>rename files]
+    A[Bangla LPDB-A<br/>part 1 + part 2] --> B[Merge and<br/>rename files]
     B --> C[Random split<br/>70 / 20 / 10]
     C --> D[Relabel to class 0<br/>validate boxes]
     D --> E[Train YOLOv9-C<br/>50 epochs, 640 px]
-    E --> F[Validate &amp;<br/>select best.pt]
+    E --> F[Validate and<br/>select best.pt]
     F --> G[Detect plates<br/>crop regions]
     G -.-> H[OCR<br/>future work]
 ```
@@ -186,3 +186,93 @@ These results should be read with the following points in mind:
 - Add a **second-stage recogniser** using part 2's 102 classes or a transformer OCR, and report character / plate accuracy
 - Test robustness on **night, rain, blur and low-resolution** images
 - Export to **ONNX / TensorRT** and build a real-time demo with **Streamlit** or **Flask**
+
+## 7. How to Reproduce
+
+```bash
+# 1. Clone and install
+git clone https://github.com/feroz-afm/Bangla-License-Plate-Detection-using-YOLOv9.git
+cd Bangla-License-Plate-Detection-using-YOLOv9
+pip install -r requirements.txt
+
+# 2. Download Bangla LPDB-A (Zenodo 4718238 or Kaggle "bangla-lpdb-a"), then prepare it
+python src/prepare_dataset.py --src "path/to/Bangla LPDB - A" --out data/LPDB_split
+
+# 3. Train (same settings as the reported run) and evaluate on the test split
+python src/train.py --data configs/data.yaml
+
+# 4. Detect plates (and optionally read them with Tesseract OCR)
+python src/predict.py --weights runs/detect/yolov9c_bangla_lp/weights/best.pt --source path/to/images --ocr
+
+# 5. Re-draw the summary graphs
+python scripts/plot_metrics.py
+```
+
+Prefer the original workflow? Open [notebooks/bangla-license-plate-detection-yolov9.ipynb](notebooks/bangla-license-plate-detection-yolov9.ipynb)
+on Kaggle with a GPU and the `bangla-lpdb-a` dataset attached.
+
+## 8. Repository Structure
+
+```
+Bangla-License-Plate-Detection-using-YOLOv9/
+├── notebooks/
+│   └── bangla-license-plate-detection-yolov9.ipynb   # full Kaggle notebook with outputs
+├── src/
+│   ├── prepare_dataset.py    # merge, split (seeded) and relabel LPDB-A
+│   ├── train.py              # train YOLOv9-C and evaluate on the test split
+│   └── predict.py            # detect, crop and optionally OCR plates
+├── scripts/
+│   └── plot_metrics.py       # draw epoch_metrics, epoch_losses and dataset_split graphs
+├── configs/
+│   └── data.yaml             # dataset config (1 class: license_plate)
+├── results/
+│   ├── metrics_per_epoch.csv # validation metrics and training losses for all 50 epochs
+│   └── training_config.yaml  # exact settings of the reported run
+├── assets/
+│   ├── graphs/               # all training and evaluation graphs
+│   ├── samples/              # sample plate images
+│   └── brta_license_plate_layout.png
+├── docs/
+│   ├── MODEL.md              # YOLOv9 architecture and configuration
+│   ├── DATASET.md            # dataset description and pre-processing
+│   └── RESULTS.md            # detailed results and analysis
+├── requirements.txt
+├── CITATION.cff
+└── LICENSE
+```
+
+## Technologies Used
+
+Python · PyTorch · Ultralytics YOLOv9 · OpenCV · NumPy · Pandas · Matplotlib · Tesseract OCR · Kaggle Notebooks (Tesla T4)
+
+## References
+
+1. C.-Y. Wang, I-H. Yeh and H.-Y. M. Liao, "YOLOv9: Learning What You Want to Learn Using Programmable Gradient
+   Information," *ECCV 2024*. [arXiv:2402.13616](https://arxiv.org/abs/2402.13616) ·
+   [code](https://github.com/WongKinYiu/yolov9)
+2. H. H. Shomee and A. Sams, "License Plate Detection and Recognition System for All Types of Bangladeshi Vehicles
+   Using Multi-step Deep Learning Model," *DICTA 2021*, pp. 1–7.
+   [doi:10.1109/DICTA52665.2021.9647284](https://doi.org/10.1109/DICTA52665.2021.9647284)
+3. Bangla LPDB-A dataset, Zenodo, 2021. [zenodo.org/records/4718238](https://zenodo.org/records/4718238)
+4. M. M. S. Rahman, M. S. Nasrin, M. Mostakim and M. Z. Alom, "Bangla License Plate Recognition Using
+   Convolutional Neural Networks (CNN)," 2018. [arXiv:1809.00905](https://arxiv.org/abs/1809.00905)
+5. Cognition.ai, "Bangla License Plate Dataset 2.5k," Zenodo, 2022. [zenodo.org/records/7110401](https://zenodo.org/records/7110401)
+6. N. Hasin, "A Robust Deep Learning Framework for Bangla License Plate Recognition Using YOLO and
+   Vision–Language OCR," 2026. [arXiv:2603.10267](https://arxiv.org/abs/2603.10267)
+7. G. Jocher et al., Ultralytics YOLO. [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+
+## Citation
+
+If this project helps your work, please cite it using [CITATION.cff](CITATION.cff) (GitHub's **Cite this
+repository** button) and cite the YOLOv9 and Bangla LPDB-A papers above.
+
+## License
+
+Code is released under the [MIT License](LICENSE). The Bangla LPDB-A dataset belongs to its authors; follow
+their terms and cite their paper when you use it.
+
+## Author
+
+**Md Feroz Ahmed** · CSE, Pundra University of Science & Technology · [GitHub @feroz-afm](https://github.com/feroz-afm)
+
+⭐ If you find this project useful, please give it a star.
