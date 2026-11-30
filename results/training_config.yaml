@@ -1,0 +1,39 @@
+# Settings of the reported Kaggle run (taken from the training log)
+framework: Ultralytics 8.4.58
+python: 3.12.13
+torch: 2.12.0+cu130
+gpu: NVIDIA Tesla T4 (15 GB)
+model: yolov9c.yaml          # built from config, trained from scratch (no pretrained weights transferred)
+parameters: 25,530,003       # 25,320,019 after layer fusion
+gflops: 103.7
+epochs: 50
+imgsz: 640
+batch: 16
+optimizer: AdamW             # chosen by optimizer=auto
+lr: 0.002
+momentum: 0.9
+weight_decay: 0.0005
+warmup_epochs: 3
+amp: true
+augmentation:
+  mosaic: 1.0
+  close_mosaic: 10           # mosaic disabled for the last 10 epochs
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  translate: 0.1
+  scale: 0.5
+  randaugment: true
+  erasing: 0.4
+training_time_hours: 2.499
+best_epoch: 46
+best_val:
+  precision: 0.980
+  recall: 0.976
+  mAP50: 0.992
+  mAP50_95: 0.645
+speed_ms_per_image:
+  preprocess: 0.1
+  inference: 12.7
+  postprocess: 1.6
