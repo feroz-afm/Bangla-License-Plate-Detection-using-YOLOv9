@@ -36,3 +36,35 @@ results and their limitations.
 | **Result** | mAP@50 **0.992**, mAP@50-95 **0.645**, F1 **0.98** (validation) |
 | **Speed** | 12.7 ms inference per 640 px image on a Tesla T4 |
 | **Next step** | OCR of the detected plate for full Bangla ALPR |
+
+## 1. Introduction
+
+License plate detection is the first stage of an ALPR pipeline: **detect → crop → recognise characters**.
+Its quality limits everything that follows, because a missed or badly cropped plate cannot be read.
+Applications include traffic law enforcement, toll collection, smart parking, access control and
+vehicle tracking.
+
+Bangladeshi plates follow the BRTA standard: the top line holds the **city name, "Metro" and a vehicle class
+letter**, and the bottom line holds the **class number and vehicle number** in Bangla digits. Detection must
+cope with motion blur, dirty or damaged plates, uneven lighting, varied camera angles and the wide range of
+vehicles on Bangladeshi roads.
+
+<p align="center"><img src="assets/brta_license_plate_layout.png" width="520" alt="Layout of a BRTA standard Bangladeshi license plate"></p>
+
+**Research question:** how well does a modern single-stage detector, YOLOv9-C trained from scratch, localise
+Bangla license plate regions on a public benchmark dataset with modest compute (one free Kaggle GPU)?
+
+### Related work
+
+| Work | Approach | Notes |
+|---|---|---|
+| Rahman et al., 2018 (arXiv:1809.00905) | CNN-based Bangla license plate recognition | Early CNN system with its own collected dataset of plate images |
+| Shomee & Sams, DICTA 2021 | Multi-step pipeline: YOLOv4 detection → ESRGAN super-resolution → YOLO character recognition | Introduced **Bangla LPDB-A**, the dataset used here |
+| Cognition.ai, 2022 (Zenodo 7110401) | Bangla License Plate Dataset 2.5k | 2,519 images of legible Bangla plates for detection and recognition |
+| Hasin, 2026 (arXiv:2603.10267) | YOLO detection + vision–language OCR | Recent work moving recognition to transformer-based OCR |
+| **This project** | **YOLOv9-C (PGI + GELAN)**, single class | Newer detector generation than YOLOv4; detection stage only |
+
+YOLOv9 introduces **Programmable Gradient Information (PGI)**, an auxiliary reversible branch that keeps
+gradients reliable through deep networks, and the **GELAN** backbone for better accuracy per parameter.
+Both make it attractive for training from scratch on a small domain-specific dataset.
+See [docs/MODEL.md](docs/MODEL.md) for details.
