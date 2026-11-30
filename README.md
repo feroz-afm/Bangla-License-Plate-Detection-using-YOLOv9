@@ -1,87 +1,38 @@
+<div align="center">
+
 # Bangla License Plate Detection using YOLOv9
 
-This project focuses on detecting Bangla vehicle license plates using the YOLOv9 object detection model. The model was trained on a Bangla license plate dataset and achieved strong detection performance.
+**Single-pass detection of Bangladeshi (Bangla) vehicle license plates with YOLOv9-C, trained from scratch on Bangla LPDB-A**
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.12-EE4C2C?logo=pytorch&logoColor=white)
+![YOLOv9](https://img.shields.io/badge/Model-YOLOv9--C-00FFFF)
+![Ultralytics](https://img.shields.io/badge/Ultralytics-8.4-111F68)
+![Kaggle](https://img.shields.io/badge/Kaggle-Tesla%20T4-20BEFF?logo=kaggle&logoColor=white)
+![mAP50](https://img.shields.io/badge/mAP%4050-0.992-success)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-License plate detection is an important computer vision task used in traffic monitoring, smart parking systems, vehicle tracking, and automatic number plate recognition systems. In this project, YOLOv9 was used to detect Bangla license plates from vehicle images.
+</div>
 
-## Model
+## Abstract
 
-- Model: YOLOv9
-- Task: Object Detection
-- Target Object: Bangla License Plate
-- Platform: Kaggle
-- Framework: Python, PyTorch, YOLO
+Automatic license plate recognition (ALPR) is a core building block of intelligent transportation systems, but
+Bangla plates are harder than Latin-script plates: they contain two text lines, Bangla words, letters and digits,
+and many different layouts and vehicle types. This project trains **YOLOv9-C** (Wang et al., ECCV 2024) to
+localise Bangla license plate regions using the public **Bangla LPDB-A** dataset (Shomee & Sams, DICTA 2021).
+After merging both parts of the dataset (4,592 images, 24,174 boxes) and training for 50 epochs on a single
+Tesla T4, the best model reaches **precision 0.980, recall 0.976, mAP@50 0.992 and mAP@50-95 0.645** on the
+validation split, at about **14 ms per image**. The repository contains the full Kaggle notebook, reusable
+scripts for data preparation, training and inference, all training graphs and a critical discussion of the
+results and their limitations.
 
-## Dataset Summary
+## Highlights
 
-- Total Images: 4,592
-- Total Bounding Boxes: 24,174
-- Annotation Format: YOLO format
-- Classes: License Plate
-
-## Training Details
-
-- Epochs: 50
-- Image Size: 640
-- Model Type: YOLOv9
-- Training Environment: Kaggle Notebook
-
-## Best Model Performance
-
-| Metric | Score |
-|---|---:|
-| Precision | 0.980 |
-| Recall | 0.976 |
-| mAP@50 | 0.992 |
-| mAP@50-95 | 0.645 |
-
-## Key Features
-
-- Bangla license plate detection
-- YOLO-format dataset preparation
-- Model training on Kaggle
-- Model validation and performance evaluation
-- Best model weight export
-- Suitable for further OCR-based number plate recognition
-
-## Technologies Used
-
-- Python
-- YOLOv9
-- PyTorch
-- OpenCV
-- Kaggle
-- Computer Vision
-- Deep Learning
-
-## Project Workflow
-
-1. Dataset preparation
-2. YOLO annotation formatting
-3. Model training using YOLOv9
-4. Model validation
-5. Performance evaluation
-6. Best model weight selection
-7. Future scope: OCR integration for Bangla license plate text recognition
-
-## Results
-
-The YOLOv9 model achieved excellent detection performance with high precision and recall. The model successfully detects Bangla license plates from vehicle images and can be used as a base model for automatic Bangla license plate recognition systems.
-
-## Future Improvements
-
-- Add OCR for Bangla license plate text recognition
-- Deploy the model using Flask or Streamlit
-- Convert the model for real-time detection
-- Improve detection on low-light and blurry images
-- Create a complete ANPR system
-
-## Author
-
-Developed by DHD
-
-## Keywords
-
-YOLOv9, Bangla License Plate Detection, Object Detection, Computer Vision, Deep Learning, Kaggle, PyTorch, Vehicle Detection, License Plate Recognition
+| | |
+|---|---|
+| **Task** | Object detection of Bangla license plate regions (1 class) |
+| **Model** | YOLOv9-C, 25.5 M parameters, 103.7 GFLOPs, trained from scratch |
+| **Data** | Bangla LPDB-A, 4,592 images / 24,174 boxes, split 70 / 20 / 10 |
+| **Result** | mAP@50 **0.992**, mAP@50-95 **0.645**, F1 **0.98** (validation) |
+| **Speed** | 12.7 ms inference per 640 px image on a Tesla T4 |
+| **Next step** | OCR of the detected plate for full Bangla ALPR |
